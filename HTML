@@ -1,0 +1,301 @@
+HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ventixe - Event Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo">✦ Ventixe</h2>
+
+        <nav>
+            <a class="active" href="#">▦ Dashboard</a>
+            <a href="#events">▣ Bookings</a>
+            <a href="#events">▤ Invoices</a>
+            <a href="#">♧ Artists</a>
+            <a href="#calendar">▦ Calendar</a>
+            <a href="#events">♧ Events</a>
+            <a href="#">◉ Finance</a>
+            <a href="#">◎ Gallery</a>
+            <a href="#">⚙ Feedback</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>⚙ Settings</p>
+            <p>↪ Logout</p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <!-- Header -->
+        <div class="topbar">
+            <div>
+                <h2>Dashboard</h2>
+                <p>Welcome back! Here's your event overview.</p>
+            </div>
+
+            <div class="profile">
+                <input type="text" id="search"
+                    placeholder="Search anything...">
+                <span>🔔</span>
+                <span>⚙</span>
+                <div class="avatar">A</div>
+                <div>
+                    <b>Admin Dashboard</b>
+                    <small>Administrator</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <span class="pink-icon">▣</span>
+                <div>
+                    <small>Total Events</small>
+                    <h2 id="totalEvents">345</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <span class="pink-icon">♙</span>
+                <div>
+                    <small>Total Bookings</small>
+                    <h2>1788</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <span class="pink-icon">◉</span>
+                <div>
+                    <small>Total Revenue</small>
+                    <h2>₹1250</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Charts and Upcoming Event -->
+        <section class="middle-grid">
+
+            <div class="left-content">
+
+                <div class="chart-grid">
+
+                    <!-- Donut Chart -->
+                    <div class="panel">
+                        <div class="panel-heading">
+                            <h3>Total Sales</h3>
+                            <span>This Month</span>
+                        </div>
+
+                        <div class="donut-area">
+                            <div class="donut">
+                                <div class="donut-center">
+                                    <small>Total Sales</small>
+                                    <h2>2,780</h2>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="legend">
+                            <p>🟣 Tickets Sold <b>1,231</b></p>
+                            <p>🔵 Online Bookings <b>864</b></p>
+                            <p>⚫ Offline Sales <b>685</b></p>
+                        </div>
+                    </div>
+
+                    <!-- Bar Chart -->
+                    <div class="panel">
+                        <div class="panel-heading">
+                            <h3>Sales Revenue</h3>
+                            <span>Monthly</span>
+                        </div>
+
+                        <h3 class="revenue">₹34,800</h3>
+
+                        <div class="bar-chart">
+                            <div class="bar-item">
+                                <div class="bar" style="height:45%"></div>
+                                <small>Jan</small>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar" style="height:75%"></div>
+                                <small>Feb</small>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar" style="height:55%"></div>
+                                <small>Mar</small>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar" style="height:90%"></div>
+                                <small>Apr</small>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar" style="height:65%"></div>
+                                <small>May</small>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar" style="height:40%"></div>
+                                <small>Jun</small>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar" style="height:80%"></div>
+                                <small>Jul</small>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Popular Events -->
+                <div class="panel popular">
+                    <div class="panel-heading">
+                        <h3>Popular Events</h3>
+                        <span>View All</span>
+                    </div>
+
+                    <div class="popular-row">
+                        <b>Music</b>
+                        <div class="progress"><span style="width:85%"></span></div>
+                        <small>85%</small>
+                    </div>
+
+                    <div class="popular-row">
+                        <b>Sports</b>
+                        <div class="progress"><span style="width:65%"></span></div>
+                        <small>65%</small>
+                    </div>
+
+                    <div class="popular-row">
+                        <b>Concert</b>
+                        <div class="progress"><span style="width:45%"></span></div>
+                        <small>45%</small>
+                    </div>
+                </div>
+
+                <!-- All Events -->
+                <section id="events">
+                    <div class="section-heading">
+                        <h3>All Events</h3>
+                        <button onclick="showForm()">+ Add Event</button>
+                    </div>
+
+                    <!-- Add Event Form -->
+                    <form id="eventForm" class="event-form">
+                        <h3>Add New Event</h3>
+
+                        <input type="hidden" id="editId">
+
+                        <input type="text" id="eventName"
+                            placeholder="Event Name" required>
+
+                        <input type="text" id="eventPlace"
+                            placeholder="Event Location" required>
+
+                        <input type="date" id="eventDate" required>
+
+                        <input type="url" id="eventImage"
+                            placeholder="Image URL (optional)">
+
+                        <button type="submit" id="saveBtn">
+                            Save Event
+                        </button>
+
+                        <button type="button" class="cancel"
+                            onclick="hideForm()">Cancel</button>
+                    </form>
+
+                    <div class="event-cards" id="eventCards"></div>
+                </section>
+
+            </div>
+
+            <!-- Right Side -->
+            <div class="right-content">
+
+                <div class="panel upcoming">
+                    <div class="panel-heading">
+                        <h3>Upcoming Event</h3>
+                        <span>•••</span>
+                    </div>
+
+                    <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=600"
+                        alt="Music Concert">
+
+                    <span class="tag">Music</span>
+                    <h3>Rhythm & Beats Music Festival</h3>
+                    <p>Experience an amazing night of music and entertainment.</p>
+
+                    <div class="event-info">
+                        📅 December 20, 2026
+                    </div>
+
+                    <button class="details-btn"
+                        onclick="document.getElementById('events').scrollIntoView({behavior:'smooth'})">
+                        View Details
+                    </button>
+                </div>
+
+                <!-- Calendar -->
+                <div class="panel calendar" id="calendar">
+                    <div class="panel-heading">
+                        <h3 id="monthYear">December 2026</h3>
+                        <div>
+                            <button onclick="changeMonth(-1)">‹</button>
+                            <button onclick="changeMonth(1)">›</button>
+                        </div>
+                    </div>
+
+                    <div class="calendar-grid" id="calendarDays"></div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="panel activity">
+                    <h3>Recent Activity</h3>
+
+                    <div class="activity-item">
+                        <span class="activity-icon">🎟</span>
+                        <div>
+                            <b>New Booking Received</b>
+                            <small>New ticket booking completed</small>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <span class="activity-icon">🎉</span>
+                        <div>
+                            <b>Event Created</b>
+                            <small>New event added successfully</small>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <span class="activity-icon">💰</span>
+                        <div>
+                            <b>Payment Received</b>
+                            <small>Payment successfully completed</small>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
